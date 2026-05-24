@@ -1,0 +1,24 @@
+﻿<Window x:Class="RPM_15.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Триггеры в WPF.Гаврилов Артём.ИС24" Height="500" Width="500"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer>
+        <StackPanel Margin="20">
+            <TextBlock Text="Лабораторная работа №15" FontSize="18" FontWeight="Bold" 
+                       HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Примеры из теории:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <Button Content="Пример 1: Простой триггер" Click="BtnEx1_Click" Margin="0,3" Padding="8"/>
+            <Button Content="Пример 2: DataTrigger" Click="BtnEx2_Click" Margin="0,3" Padding="8"/>
+
+            <Separator Margin="0,10"/>
+            <TextBlock Text="Задания:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <Button Content="Задание 1: Внешний вид + Анимация" Click="BtnTask1_Click" Margin="0,3" Padding="8"/>
+            <Button Content="Задание 2: ControlTemplate" Click="BtnTask2_Click" Margin="0,3" Padding="8"/>
+            <Button Content="Задание 3: Анимация переходов" Click="BtnTask3_Click" Margin="0,3" Padding="8"/>
+            <Button Content="Задание 4: Список задач" Click="BtnTask4_Click" Margin="0,3" Padding="8"/>
+            <Button Content="Задание 5: TextBox с градиентом" Click="BtnTask5_Click" Margin="0,3" Padding="8"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

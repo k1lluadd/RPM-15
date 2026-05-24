@@ -1,0 +1,24 @@
+﻿<Window x:Class="RPM_15.Example2Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Пример 2: DataTrigger" Height="250" Width="400"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ElementName=slider1, Path=Value}" Value="0">
+                    <Setter Property="IsEnabled" Value="False"/>
+                    <Setter Property="Opacity" Value="0.5"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <StackPanel Margin="20">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+            <Button Content="Открыть" Margin="5"/>
+            <Button Content="Обработать" Margin="5"/>
+        </StackPanel>
+        <TextBlock Text="Передвиньте ползунок от 0:" Margin="0,0,0,5"/>
+        <Slider x:Name="slider1" Minimum="0" Maximum="100" Value="0" TickFrequency="10" IsSnapToTickEnabled="True"/>
+    </StackPanel>
+</Window>

@@ -1,0 +1,52 @@
+﻿<Window x:Class="RPM_15.Task4Window"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Задание 4: Список задач" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <DataTemplate x:Key="TaskTemplate">
+            <Grid Margin="0,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="txtName" Text="{Binding TaskName}" VerticalAlignment="Center" Margin="5,0"/>
+                <CheckBox x:Name="chkDone" Grid.Column="1" IsChecked="{Binding IsCompleted}" VerticalAlignment="Center" Margin="5,0,5,0"/>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                    <Setter TargetName="txtName" Property="Foreground" Value="Gray"/>
+                    <Setter TargetName="txtName" Property="FontStyle" Value="Italic"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Список задач" FontSize="14" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <ListBox x:Name="lstTasks" Grid.Row="1" ItemTemplate="{StaticResource TaskTemplate}" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="2">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBox x:Name="txtNewTask" Width="250" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                <Button Content="Добавить" Click="BtnAdd_Click" Margin="0,0,5,0" Padding="10,3"/>
+                <Button Content="Удалить" Click="BtnDelete_Click" Padding="10,3"/>
+            </StackPanel>
+            <GroupBox Header="Статистика">
+                <StackPanel Margin="5">
+                    <TextBlock x:Name="txtCounter" Text="Выполнено: 0 из 0" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtPercent" Text="0%" Foreground="Gray"/>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </Grid>
+</Window>
